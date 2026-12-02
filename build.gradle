@@ -15,16 +15,32 @@ dependencies {
   implementation 'io.github.wasabithumb:jtoml:1.8.3'
   implementation 'org.jline:jline:4.7.1'
   implementation 'com.google.photos.library:google-photos-library-client:1.7.3'
+  // com.google.auth:google-auth-library-oauth2-http stays at 1.24.0.
+  // That release pulls grpc-api 1.60.1 while the Photos client stays on grpc 1.53.0.
+  // 1.60 changed LoadBalancer.acceptResolvedAddresses from boolean to Status, so the channel panics.
+  // io.grpc:grpc-bom stays at 1.60.1 so the channel stays on that line.
+  // dependencyUpdates rejects both coordinates. Do not bump either one.
   implementation 'com.google.auth:google-auth-library-oauth2-http:1.24.0'
   implementation 'com.microsoft.playwright:playwright:1.65.2'
-  // auth 1.24.0 pulls grpc-api 1.60.1 while the Photos client stays on grpc 1.53.0.
-  // 1.60 changed LoadBalancer.acceptResolvedAddresses from boolean to Status, so the channel panics.
   implementation enforcedPlatform('io.grpc:grpc-bom:1.60.1')
   testImplementation 'org.scalatest:scalatest_3:3.2.20'
 }
 
 application {
   mainClass = 'org.podval.tools.photo.Cli'
+}
+
+tasks.named('dependencyUpdates') {
+  rejectVersionIf { selection ->
+    def candidate = selection.candidate
+    // toString(): a GString never equals the String entries below.
+    def coordinate = "${candidate.group}:${candidate.module}".toString()
+    def pinned = [
+      'com.google.auth:google-auth-library-oauth2-http',
+      'io.grpc:grpc-bom',
+    ]
+    pinned.contains(coordinate) && candidate.version != selection.currentVersion
+  }
 }
 
 tasks.withType(Test).configureEach {
