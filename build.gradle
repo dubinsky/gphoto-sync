@@ -3,7 +3,7 @@ plugins {
   id 'application'
   id 'org.podval.conventions'
   id 'org.podval.tools.scalajs' version '2.3.1'
-  id 'com.diffplug.spotless' version '8.11.0'
+  id 'com.diffplug.spotless' version '8.12.0'
 }
 
 description = 'Process Photographs'
@@ -12,11 +12,11 @@ version = '0.0.1'
 
 dependencies {
   implementation 'com.drewnoakes:metadata-extractor:2.22.0'
-  implementation 'io.github.wasabithumb:jtoml:1.8.2'
-  implementation 'org.jline:jline:4.5.0'
+  implementation 'io.github.wasabithumb:jtoml:1.8.3'
+  implementation 'org.jline:jline:4.7.1'
   implementation 'com.google.photos.library:google-photos-library-client:1.7.3'
   implementation 'com.google.auth:google-auth-library-oauth2-http:1.24.0'
-  implementation 'com.microsoft.playwright:playwright:1.64.0'
+  implementation 'com.microsoft.playwright:playwright:1.65.2'
   // auth 1.24.0 pulls grpc-api 1.60.1 while the Photos client stays on grpc 1.53.0.
   // 1.60 changed LoadBalancer.acceptResolvedAddresses from boolean to Status, so the channel panics.
   implementation enforcedPlatform('io.grpc:grpc-bom:1.60.1')
