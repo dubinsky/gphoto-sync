@@ -3,7 +3,6 @@ plugins {
   id 'application'
   id 'org.podval.conventions'
   id 'org.podval.tools.scalajs' version '2.3.1'
-  id 'com.diffplug.spotless' version '8.12.0'
 }
 
 description = 'Process Photographs'
@@ -81,12 +80,5 @@ jar {
       'Implementation-Title'  : project.description,
       'Implementation-Version': project.version
     )
-  }
-}
-
-spotless {
-  scala {
-    target 'src/**/*.scala'
-    scalafmt().configFile('.scalafmt.conf')
   }
 }
