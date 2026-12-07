@@ -1,0 +1,5 @@
+repo: dubinsky/gphoto-sync
+self: Podval/gphoto-sync
+includes:
+  - repo: dubinsky/podval-gradle
+    path: Podval/podval-gradle
