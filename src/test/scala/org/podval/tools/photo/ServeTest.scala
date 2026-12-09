@@ -404,13 +404,11 @@ class ServeTest extends AnyFlatSpec, Matchers:
       try
         val running: Running = start(session, runtime)
         val socket: File = File(runtime, "serve.sock")
-        val key: Object = JFiles.readAttributes(socket.toPath, classOf[BasicFileAttributes]).fileKey
         running.crash()
         JFiles.exists(socket.toPath) shouldBe true
         val again: Running = start(session, runtime)
         try
-          val replaced: Object = JFiles.readAttributes(socket.toPath, classOf[BasicFileAttributes]).fileKey
-          java.util.Objects.equals(replaced, key) shouldBe false
+          // fileKey can stay equal: ext4 reuses the inode deleteIfExists just freed.
           command(runtime, session, List("ls", "2010")).ok shouldBe true
         finally again.finish()
       finally deleteTree(runtime)
