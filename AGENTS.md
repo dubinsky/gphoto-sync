@@ -9,6 +9,7 @@ Changing this program: open `docs/files.md` for a file format, or `docs/photos-u
 Open one.
 Do not load the tree.
 From this checkout, `./gradlew run` compiles and runs.
-`./gradlew test` is the test gate.
+`./gradlew check` is the gate.
+It runs the tests and Spotless.
 
 A person starts at `README.md`.
