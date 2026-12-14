@@ -27,6 +27,11 @@ class CardTest extends AnyFlatSpec, Matchers:
     none.text shouldBe ""
     failure(none.thrown) shouldBe "no memory card"
 
+    val ntfs = probe(Seq(doc(volume("/dev/sdb1", fstype = "\"ntfs\""))))
+    ntfs.mounts shouldBe Seq.empty[Seq[String]]
+    ntfs.text shouldBe ""
+    failure(ntfs.thrown) shouldBe "no memory card"
+
     val unmounted = canon("[]", fstype = "\"EXFAT\"")
     val dry = probe(Seq(unmounted), dryRun = true)
     dry.mounts shouldBe Seq.empty[Seq[String]]
