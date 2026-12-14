@@ -10,6 +10,8 @@ Open one.
 Do not load the tree.
 From this checkout, `./gradlew run` compiles and runs.
 `./gradlew check` is the gate.
-It runs the tests and Spotless.
+It runs the tests.
+Spotless is not applied.
+`podval.formatScala` is not set.
 
 A person starts at `README.md`.
